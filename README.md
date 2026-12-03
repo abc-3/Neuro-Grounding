@@ -1,7 +1,13 @@
-![ConceptNet Numberbatch](conceptnet-numberbatch.png)
+# Neuro-Grounding
+
+## Mechanistic Commonsense Probing & Scope-Drift Detection for Frontier LLMs
+
+Neuro-Grounding bridges structured symbolic knowledge with modern frontier AI by aligning the internal latent representations of Large Language Models with ConceptNet Numberbatch vectors.
+While frontier models encode vast statistical patterns in their residual streams, they still suffer from distributional hallucinations—confusing antonyms, violating physical or logical affordances, and slowly drifting out of scope during long-horizon agentic tasks. Because ConceptNet Numberbatch embeddings are retrofitted onto an explicit commonsense knowledge graph (IsA, CapableOf, UsedFor, HasContext, Antonym), they provide a clean, deterministic geometric target for auditing what a model is actually representing under the hood.
+Rather than relying on slow, expensive LLM-as-a-judge pipelines at the token output layer, Neuro-Grounding projects a model's internal hidden states directly into Numberbatch space to monitor commonsense grounding and task alignment in real time.
 
 
-## The best pre-computed word embeddings you can use
+## Numberbatch: Pre-computed word embeddings
 
 ConceptNet Numberbatch is a set of semantic vectors (also known as word embeddings)
 that can be used directly as a representation of word meanings or as a starting point
