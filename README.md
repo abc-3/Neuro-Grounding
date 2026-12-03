@@ -6,6 +6,42 @@ Neuro-Grounding bridges structured symbolic knowledge with modern frontier AI by
 While frontier models encode vast statistical patterns in their residual streams, they still suffer from distributional hallucinations—confusing antonyms, violating physical or logical affordances, and slowly drifting out of scope during long-horizon agentic tasks. Because ConceptNet Numberbatch embeddings are retrofitted onto an explicit commonsense knowledge graph (IsA, CapableOf, UsedFor, HasContext, Antonym), they provide a clean, deterministic geometric target for auditing what a model is actually representing under the hood.
 Rather than relying on slow, expensive LLM-as-a-judge pipelines at the token output layer, Neuro-Grounding projects a model's internal hidden states directly into Numberbatch space to monitor commonsense grounding and task alignment in real time.
 
+## Project setup
+
+The application scaffold uses Python 3.10+, FastAPI, and SQLite. Model serving is
+intentionally not coupled to the API scaffold: configure an Ollama or
+OpenAI-compatible model endpoint when model integration is added. The four
+planned detection capabilities are not implemented by this setup.
+
+### Local development
+
+Create and activate a virtual environment, then install the project and its
+development dependencies:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+```
+
+Run the API and its tests:
+
+```sh
+uvicorn neuro_grounding.api:app --reload
+pytest
+```
+
+The API currently exposes only `GET /health`. SQLite connections are available
+through `neuro_grounding.database.connect_database`; the default local database
+location planned for application configuration is `data/neuro_grounding.sqlite3`.
+Local database files and virtual environments are ignored by Git.
+
+No model weights or Numberbatch vectors are downloaded as part of setup. Keep
+large model and embedding assets outside version control. The requested
+“Qwen (7T)” model identifier needs to be resolved before model-specific setup;
+the application scaffold does not assume a Qwen variant.
+
 
 ## Numberbatch: Pre-computed word embeddings
 
@@ -77,11 +113,11 @@ demographic discrimination.
 Since 2016, the code for building ConceptNet Numberbatch is part of the [ConceptNet
 code base][conceptnet5], in the `conceptnet5.vectors` package.
 
-The only code contained in _this_ repository is `text_to_uri.py`, which
-normalizes natural-language text into the ConceptNet URI representation,
-allowing you to look up rows in these tables without requiring the entire
-ConceptNet codebase. For all other purposes, please refer to the [ConceptNet
-code][conceptnet5].
+The original helper `text_to_uri.py` normalizes natural-language text into the
+ConceptNet URI representation, allowing you to look up rows in these tables
+without requiring the entire ConceptNet codebase. The new `src/neuro_grounding`
+package provides only the initial API and SQLite scaffolding; for all other
+ConceptNet purposes, please refer to the [ConceptNet code][conceptnet5].
 
 [conceptnet5]: https://github.com/commonsense/conceptnet5
 
